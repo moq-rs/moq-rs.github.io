@@ -48,7 +48,7 @@
                 <h1>Media over QUIC in Rust</h1>
                 <p class="lead">
                     Publish and subscribe to live media, over QUIC and WebTransport. An async library for
-                    applications, a relay, and a protocol core without I/O, for the
+                    applications, a relay and a protocol core without I/O, for the
                     <a href="https://datatracker.ietf.org/doc/draft-ietf-moq-transport/">MOQT protocol</a> of the
                     IETF.
                 </p>
@@ -391,7 +391,7 @@ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 
             </section>
 
             <section class="wrap">
-                <h2>Tested against others</h2>
+                <h2>Interop Tested against others</h2>
                 <p class="intro">
                     Every pull request runs our sessions and our relay against two other implementations: Google’s
                     <a href="https://github.com/google/quiche">QUICHE</a> and Meta’s
@@ -399,6 +399,7 @@ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 
                     <a href="https://github.com/moq-rs/moq/blob/master/docs/conformance.md">conformance table</a> lists
                     the rules of both drafts, each with the test that shows it or the reason why there is none.
                 </p>
+                <br>
                 <p class="badges">
                     <a href="https://github.com/moq-rs/moq/actions/workflows/cargo.yml"
                         ><img
@@ -418,16 +419,28 @@ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 
                             alt="Code coverage"
                             height="20"
                     /></a>
-                    <a href="https://deps.rs/repo/github/moq-rs/moq"
+                    <a href="https://doc.rust-lang.org/1.6.0/complement-project-faq.html#why-dual-mitasl2-license"
+                        ><img
+                            src="https://img.shields.io/badge/license-MIT%2FApache--2.0-blue"
+                            alt="License: MIT/Apache 2.0"
+                            height="20"
+                    /></a>
+                    <!--a href="https://deps.rs/repo/github/moq-rs/moq"
                         ><img
                             src="https://deps.rs/repo/github/moq-rs/moq/status.svg"
                             alt="Dependency status"
                             height="20"
-                    /></a>
+                    /></a-->
                     <a href="https://seladb.github.io/StarTrack-js/#/preload?r=moq-rs,moq"
                         ><img
                             src="https://img.shields.io/github/stars/moq-rs/moq.svg?style=social&amp;label=Star"
                             alt="GitHub stars"
+                            height="20"
+                    /></a>
+                    <a href="https://github.com/moq-rs/moq"
+                        ><img
+                            src="https://img.shields.io/github/forks/moq-rs/moq.svg?style=social&amp;label=Fork"
+                            alt="Github Forks"
                             height="20"
                     /></a>
                 </p>
@@ -452,16 +465,19 @@ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 
                         <a href="https://github.com/moq-rs/moq">GitHub</a>
                         <a href="https://github.com/moq-rs/moq/issues">Issues</a>
                         <a href="https://datatracker.ietf.org/wg/moq/about/">IETF working group</a>
-                        <a href="https://webrtc.rs">WebRTC in Rust</a>
+                        <!--a href="https://webrtc.rs">WebRTC in Rust</a-->
                     </p>
                     <!-- The @ is in site.css, so that programs that collect addresses do not find it. -->
-                    <p>Contact: <span class="mail">admin<span class="at"></span>moq.rs</span></p>
-                    <p>
+                    <!--p>Contact: <span class="mail">admin<span class="at"></span>moq.rs</span></p-->
+                    <span class="tag is-info is-rounded">
+                        <b>Contact:&nbsp;&nbsp;admin&nbsp;</b><img src="./res/at.png" width="20" height="20" /><b>&nbsp;moq.rs</b>
+                    </span>
+                    <!--p>
                         Licensed under
                         <a href="https://github.com/moq-rs/moq/blob/master/LICENSE-MIT">MIT</a> or
                         <a href="https://github.com/moq-rs/moq/blob/master/LICENSE-APACHE">Apache 2.0</a>, at your
                         option.
-                    </p>
+                    </p-->
                 </div>
             </div>
         </footer>
