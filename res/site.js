@@ -112,8 +112,11 @@ for (const tabs of document.querySelectorAll(".tabs")) {
     // A link such as moq.rs/#relay opens its tab.
     const fromHash = () => {
         const index = panels.findIndex((panel) => `#${panel.id}` === location.hash);
-        if (index >= 0) select(index);
-        return index >= 0;
+        if (index < 0) return false;
+        select(index);
+        // The browser could not go there while it was closed.
+        list.scrollIntoView({ behavior: "instant" });
+        return true;
     };
     if (!fromHash()) select(0);
     addEventListener("hashchange", fromHash);
