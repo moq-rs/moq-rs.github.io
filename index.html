@@ -36,6 +36,7 @@
                 <nav aria-label="Main">
                     <a href="#crates">Crates</a>
                     <a href="#start">Quick start</a>
+                    <a href="#public-relay">Relay</a>
                     <a href="#works">Status</a>
                     <a href="https://docs.rs/moqt">Docs</a>
                     <a href="https://github.com/moq-rs/moq">GitHub</a>
@@ -282,6 +283,68 @@ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 
                 <p>
                     The <a href="https://github.com/moq-rs/moq/tree/master/examples#readme">examples</a> also have a
                     chat, with a relay or directly between people.
+                </p>
+            </section>
+
+            <section id="public-relay" class="wrap">
+                <h2>Test against our relay</h2>
+                <p class="intro">
+                    <code>relay.moq.rs</code> is an open relay for interop tests of MOQT. It runs the relay of this
+                    project, speaks drafts 22 and 18, and needs no account. Its certificate is from a public
+                    authority, so your client needs no special option.
+                </p>
+                <dl class="terms urls">
+                    <div>
+                        <dt>QUIC</dt>
+                        <dd class="command">
+                            <code>moqt://relay.moq.rs:443</code>
+                            <button type="button" class="copy" data-copy="moqt://relay.moq.rs:443">Copy</button>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>WebTransport</dt>
+                        <dd class="command">
+                            <code>https://relay.moq.rs:443</code>
+                            <button type="button" class="copy" data-copy="https://relay.moq.rs:443">Copy</button>
+                        </dd>
+                    </div>
+                </dl>
+                <dl class="terms">
+                    <div>
+                        <dt>If you subscribe</dt>
+                        <dd>
+                            The track <code>date</code> in the namespace <code>moq-date</code> is always there. It has
+                            an object each second, and a new group each minute.
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>If you publish</dt>
+                        <dd>
+                            Take any namespace. Put something random in it, so that two people who test at the same
+                            time do not disturb each other.
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>To choose a draft</dt>
+                        <dd>
+                            Offer only <code>moqt-22</code> or only <code>moqt-18</code>, as ALPN or as the protocol of
+                            WebTransport. A client that offers both gets 22. Browsers can connect, too.
+                        </dd>
+                    </div>
+                </dl>
+                <h3>With our client</h3>
+                <p>
+                    In a checkout of <a href="https://github.com/moq-rs/moq">moq-rs/moq</a>, this prints the time, one
+                    number each second. <code>--ca</code> is the file with the public authorities. This is the one of
+                    macOS; on Debian and Ubuntu it is <code>/etc/ssl/certs/ca-certificates.crt</code>. Over QUIC:
+                </p>
+                <pre><code class="shell">cargo run -p examples --example moq_text_client -- --connect-url moqt://relay.moq.rs:443 --ca /etc/ssl/cert.pem</code></pre>
+                <p class="next">Over WebTransport:</p>
+                <pre><code class="shell">cargo run -p examples --example moq_text_client -- --connect-url https://relay.moq.rs:443 --ca /etc/ssl/cert.pem</code></pre>
+                <p class="note">
+                    The relay is for tests only. Everybody can see every namespace and subscribe to every track, its log
+                    keeps the addresses of clients, and it may restart at any time. If something does not work, please
+                    <a href="https://github.com/moq-rs/moq/issues">open an issue</a> with the time of your test.
                 </p>
             </section>
 
