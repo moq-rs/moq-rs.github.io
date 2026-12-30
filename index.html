@@ -334,13 +334,19 @@ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 
                 </dl>
                 <h3>With our client</h3>
                 <p>
-                    In a checkout of <a href="https://github.com/moq-rs/moq">moq-rs/moq</a>, this prints the time, one
-                    number each second. <code>--ca</code> is the file with the public authorities. This is the one of
-                    macOS; on Debian and Ubuntu it is <code>/etc/ssl/certs/ca-certificates.crt</code>. Over QUIC:
+                    <code>moq_text_client</code> takes both URLs, <code>moqt://relay.moq.rs:443</code> for QUIC and
+                    <code>https://relay.moq.rs</code> for WebTransport. Run it in a checkout of
+                    <a href="https://github.com/moq-rs/moq">moq-rs/moq</a>, and it prints the time, one number each
+                    second.
                 </p>
+                <p class="next">Over QUIC:</p>
                 <pre><code class="shell">cargo run -p examples --example moq_text_client -- --connect-url moqt://relay.moq.rs:443 --ca /etc/ssl/cert.pem</code></pre>
                 <p class="next">Over WebTransport:</p>
-                <pre><code class="shell">cargo run -p examples --example moq_text_client -- --connect-url https://relay.moq.rs:443 --ca /etc/ssl/cert.pem</code></pre>
+                <pre><code class="shell">cargo run -p examples --example moq_text_client -- --connect-url https://relay.moq.rs --ca /etc/ssl/cert.pem</code></pre>
+                <p class="next">
+                    <code>--ca</code> is the file with the public authorities. This is the one of macOS; on Debian and
+                    Ubuntu it is <code>/etc/ssl/certs/ca-certificates.crt</code>.
+                </p>
                 <p class="note">
                     The relay is for tests only. Everybody can see every namespace and subscribe to every track, its log
                     keeps the addresses of clients, and it may restart at any time. If something does not work, please
@@ -454,7 +460,7 @@ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 
             </section>
 
             <section class="wrap">
-                <h2>Interop Tested against others</h2>
+                <h2>Interop testing against others</h2>
                 <p class="intro">
                     Every pull request runs our sessions and our relay against two other implementations: Google’s
                     <a href="https://github.com/google/quiche">QUICHE</a> and Meta’s
