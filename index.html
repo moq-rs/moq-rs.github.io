@@ -335,14 +335,14 @@ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 
                 <h3>With our client</h3>
                 <p>
                     <code>moq_text_client</code> takes both URLs, <code>moqt://relay.moq.rs:443</code> for QUIC and
-                    <code>https://relay.moq.rs</code> for WebTransport. Run it in a checkout of
+                    <code>https://relay.moq.rs:443</code> for WebTransport. Run it in a checkout of
                     <a href="https://github.com/moq-rs/moq">moq-rs/moq</a>, and it prints the time, one number each
                     second.
                 </p>
                 <p class="next">Over QUIC:</p>
                 <pre><code class="shell">cargo run -p examples --example moq_text_client -- --connect-url moqt://relay.moq.rs:443 --ca /etc/ssl/cert.pem</code></pre>
                 <p class="next">Over WebTransport:</p>
-                <pre><code class="shell">cargo run -p examples --example moq_text_client -- --connect-url https://relay.moq.rs --ca /etc/ssl/cert.pem</code></pre>
+                <pre><code class="shell">cargo run -p examples --example moq_text_client -- --connect-url https://relay.moq.rs:443 --ca /etc/ssl/cert.pem</code></pre>
                 <p class="next">
                     <code>--ca</code> is the file with the public authorities. This is the one of macOS; on Debian and
                     Ubuntu it is <code>/etc/ssl/certs/ca-certificates.crt</code>.
