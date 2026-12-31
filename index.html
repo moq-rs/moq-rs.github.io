@@ -46,11 +46,11 @@
 
         <main id="main">
             <section class="hero wrap">
-                <h1>Media over QUIC in Rust</h1>
+                <h1>Media over QUIC (MoQ) in<br> Sans-I/O and Async Rust</h1>
                 <p class="lead">
                     Publish and subscribe to live media over QUIC and WebTransport. Run
-                    <a href="#crates">MoQ X Apps</a> or build your own clients and relays with our Rust libraries for
-                    the IETF’s <a href="https://datatracker.ietf.org/doc/draft-ietf-moq-transport/">MOQT protocol</a>.
+                    <a href="#crates">MoQ X Apps</a> or build your own clients and relays with our Sans-I/O or Async Rust libraries for
+                    the IETF’s <a href="https://datatracker.ietf.org/doc/draft-ietf-moq-transport/">MoQT protocol</a>.
                 </p>
                 <div class="actions">
                     <a class="button" href="#start">Get started</a>
@@ -123,7 +123,7 @@
             </section>
 
             <section class="wrap">
-                <h2>How MOQT works</h2>
+                <h2>How MoQ works</h2>
                 <dl class="terms">
                     <div>
                         <dt>Tracks have names</dt>
@@ -173,7 +173,7 @@
                         <h3>moqt</h3>
                         <p class="for">For applications</p>
                         <p>
-                            Async sessions over QUIC and WebTransport, on <code>tokio</code>, <code>smol</code> or a
+                            Async library for sessions over QUIC and WebTransport, on <code>tokio</code>, <code>smol</code> or a
                             runtime of yours. One type for clients and servers, and both can publish and subscribe.
                         </p>
                         <p class="links">
@@ -188,7 +188,7 @@
                         <h3>moqr</h3>
                         <p class="for">For relays</p>
                         <p>
-                            Routing, forwarding and a cache, as a <a href="https://sans-io.readthedocs.io/">Sans-IO</a>
+                            Routing, forwarding and a cache, as a <a href="https://sans-io.readthedocs.io/">Sans-I/O</a>
                             library. It connects peers at different drafts, and a
                             slow subscriber does not hold up the others.
                         </p>
@@ -204,7 +204,7 @@
                         <h3>moqp</h3>
                         <p class="for">The protocol</p>
                         <p>
-                            Types, codec and session, as a <a href="https://sans-io.readthedocs.io/">Sans-IO</a>
+                            Types, codec and session, as a <a href="https://sans-io.readthedocs.io/">Sans-I/O</a>
                             library: no sockets, no tasks, no clock. Bytes and the time go in, and bytes and events come
                             out, so a test can let an hour pass at once and repeat exactly what happened. For whoever
                             builds a layer of their own.
