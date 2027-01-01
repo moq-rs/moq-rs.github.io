@@ -173,8 +173,9 @@
                         <h3>moqt</h3>
                         <p class="for">For applications</p>
                         <p>
-                            Async library for sessions over QUIC and WebTransport, on <code>tokio</code>, <code>smol</code> or a
-                            runtime of yours. One type for clients and servers, and both can publish and subscribe.
+                            Async library for client and server sessions over QUIC and WebTransport, on
+                            <code>tokio</code>, <code>smol</code> or a runtime of yours. One type for
+                            clients and servers, and both can publish and subscribe.
                         </p>
                         <p class="links">
                             <a href="https://docs.rs/moqt">Documentation</a>
@@ -223,7 +224,7 @@
             <section id="start" class="wrap">
                 <h2>Quick start</h2>
                 <p class="intro">
-                    With a <code>MoQSession</code>, a few lines are enough. How to open one is in the
+                    With a <code>MoQTSession</code>, a few lines are enough. How to open one is in the
                     <a href="https://github.com/moq-rs/moq/tree/master/moqt#a-client">complete client</a> and the
                     <a href="https://github.com/moq-rs/moq/tree/master/moqt#a-server">complete server</a>.
                 </p>
@@ -231,9 +232,9 @@
                     <section id="subscribe" data-tab="Subscribe">
                         <h3>Subscribe to a track, and print its objects</h3>
                         <pre><code class="rust">use moqt::proto::{FullTrackName, ReceivedItem, SubscribeRequest, TrackNamespace};
-use moqt::{Error, MoQSession};
+use moqt::{Error, MoQTSession};
 
-async fn listen(session: &amp;MoQSession) -> Result&lt;(), Error> {
+async fn listen(session: &amp;MoQTSession) -> Result&lt;(), Error> {
     let track = FullTrackName::new(TrackNamespace::new(["moq-date"]), "date");
     let mut subscription = session.subscribe(SubscribeRequest::new(track)).await?;
     while let Some(item) = subscription.next_object().await? {
@@ -250,9 +251,9 @@ async fn listen(session: &amp;MoQSession) -> Result&lt;(), Error> {
     BeginSubgroupOptions, ObjectHeader, PublishDone, PublishDoneStatusCode, SubgroupIdFormat,
     SubscribeOk,
 };
-use moqt::{Error, MoQSession, Request};
+use moqt::{Error, MoQTSession, Request};
 
-async fn serve(session: &amp;MoQSession) -> Result&lt;(), Error> {
+async fn serve(session: &amp;MoQTSession) -> Result&lt;(), Error> {
     while let Some(request) = session.next_request().await? {
         // Whatever is dropped here is refused.
         let Request::Subscribe(request) = request else { continue };
@@ -342,7 +343,8 @@ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 
                         <dt>If you publish</dt>
                         <dd>
                             Take any namespace. Put something random in it, so that two people who test at the same
-                            time do not disturb each other.
+                            time do not disturb each other. The first publisher of a track keeps it as long as it is
+                            connected.
                         </dd>
                     </div>
                     <div>
