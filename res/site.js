@@ -29,10 +29,10 @@ for (const line of document.querySelectorAll(".line")) {
     }
 }
 
-// Colors for code. Enough for the examples on this page, and not for all of Rust.
+// Colors for code. Enough for the examples on our pages, and not for all of Rust.
 const TOKENS = {
     rust: /(?<c>\/\/.*)|(?<s>"(?:[^"\\]|\\.)*")|(?<k>\b(?:async|await|continue|else|fn|for|if|let|loop|match|mut|return|use|while)\b)|(?<t>\b[A-Z]\w*)/g,
-    shell: /(?<c>^#.*)|(?<s>"[^"]*")|(?<k>^(?:cargo|git|openssl)\b)|(?<t>(?<=\s)--?[\w-]+)/gm,
+    shell: /(?<c>^#.*)|(?<s>"[^"]*")|(?<k>^(?:cargo|git|moq_\w+|openssl)\b)|(?<t>(?<=\s)--?[\w-]+)/gm,
 };
 
 for (const code of document.querySelectorAll("pre code")) {

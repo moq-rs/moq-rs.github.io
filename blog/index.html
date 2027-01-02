@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Blog of moq.rs</title>
+        <meta
+            name="description"
+            content="News and design notes from moq.rs, Media over QUIC in Rust."
+        />
+        <link rel="canonical" href="https://moq.rs/blog/" />
+        <link rel="icon" href="../res/moq-rs.ico" />
+        <meta name="color-scheme" content="light dark" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://moq.rs/blog/" />
+        <meta property="og:title" content="Blog of moq.rs" />
+        <meta
+            property="og:description"
+            content="News and design notes from moq.rs, Media over QUIC in Rust."
+        />
+        <meta property="og:image" content="https://moq.rs/res/og.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="stylesheet" href="../res/site.css" />
+        <script src="../res/site.js" defer></script>
+    </head>
+
+    <body>
+        <a class="skip" href="#main">Skip to the content</a>
+
+        <header class="top">
+            <div class="wrap">
+                <a class="brand" href="../index.html">
+                    <img src="../res/moq-rs-mark.png" width="37" height="28" alt="" />
+                    <span>moq.rs</span>
+                </a>
+                <nav aria-label="Main">
+                    <a href="../index.html#crates">Crates</a>
+                    <a href="../index.html#start">Quick start</a>
+                    <a href="../index.html#public-relay">Relay</a>
+                    <a href="../index.html#works">Status</a>
+                    <a href="../blog/index.html" aria-current="page">Blog</a>
+                    <a href="https://github.com/moq-rs/moq">GitHub</a>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main">
+            <section class="posts wrap">
+                <h1>Blog</h1>
+                <p class="intro">News from moq.rs, and how things work inside.</p>
+                <article>
+                    <p class="date"><time datetime="2027-01-01">January 1, 2027</time></p>
+                    <h2>
+                        <a href="./2027/01/01/introducing-moq-rs.html">Introducing <span class="whole">moq-rs/moq:</span> Media over QUIC in <span class="whole">Sans-I/O</span> and Async Rust</a>
+                    </h2>
+                    <p>
+                        Version 0.2.0 of four crates for Media over QUIC Transport is on crates.io: a protocol core that
+                        does no I/O, a relay built the same way, an async library for applications, and programs to run.
+                        How they fit together, why we split them like that, and what it costs.
+                    </p>
+                </article>
+            </section>
+        </main>
+
+        <footer>
+            <div class="wrap">
+                <picture>
+                    <source srcset="../res/animated_ferris_black.gif" media="(prefers-color-scheme: dark)" />
+                    <img
+                        class="ferris"
+                        src="../res/animated_ferris_white.gif"
+                        width="270"
+                        height="75"
+                        loading="lazy"
+                        alt="Ferris, the crab of Rust, waves"
+                    />
+                </picture>
+                <div>
+                    <p>
+                        <a href="https://github.com/moq-rs/moq">GitHub</a>
+                        <a href="https://github.com/moq-rs/moq/issues">Issues</a>
+                        <a href="https://datatracker.ietf.org/wg/moq/about/">IETF working group</a>
+                        <!--a href="https://webrtc.rs">WebRTC in Rust</a-->
+                    </p>
+                    <!-- The @ is in site.css, so that programs that collect addresses do not find it. -->
+                    <!--p>Contact: <span class="mail">admin<span class="at"></span>moq.rs</span></p-->
+                    <span class="tag is-info is-rounded">
+                        <b>Contact:&nbsp;&nbsp;admin&nbsp;</b><img src="../res/at.png" width="20" height="20" /><b>&nbsp;moq.rs</b>
+                    </span>
+                    <!--p>
+                        Licensed under
+                        <a href="https://github.com/moq-rs/moq/blob/master/LICENSE-MIT">MIT</a> or
+                        <a href="https://github.com/moq-rs/moq/blob/master/LICENSE-APACHE">Apache 2.0</a>, at your
+                        option.
+                    </p-->
+                </div>
+            </div>
+        </footer>
+
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WHDTXC7W"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+        </script>
+    </body>
+</html>

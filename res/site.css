@@ -584,6 +584,138 @@ td:nth-child(n + 2):not(:has(code)) {
     font-size: 1.375rem;
 }
 
+/* The blog. Everything is as wide as the boxes of the crates. */
+
+.top nav [aria-current] {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.posts {
+    min-height: 50vh;
+}
+
+.posts h1,
+.post h1 {
+    font-size: clamp(1.875rem, 5vw, 2.875rem);
+}
+
+.posts article {
+    padding-block: 2rem;
+    border-top: 1px solid var(--line);
+}
+
+.posts h2 {
+    margin-bottom: 0.75rem;
+    font-size: clamp(1.25rem, 3vw, 1.625rem);
+    line-height: 1.25;
+}
+
+.posts h2 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.posts h2 a:hover {
+    color: var(--link);
+    text-decoration: underline;
+}
+
+.date {
+    margin-bottom: 0.5rem;
+    color: var(--link);
+    font-weight: 600;
+}
+
+.post {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: clamp(2rem, 6vw, 4rem) 1rem;
+}
+
+.post .lead {
+    max-width: none;
+}
+
+.post > h2 {
+    margin: 3rem 0 1rem;
+    font-size: clamp(1.375rem, 3vw, 1.75rem);
+}
+
+.post > h3 {
+    margin: 1.75rem 0 0.75rem;
+    font-size: 1.1875rem;
+}
+
+.post > ul {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+}
+
+.post li + li {
+    margin-top: 0.6rem;
+}
+
+.post li > code {
+    color: var(--ink);
+}
+
+.post strong {
+    color: var(--ink);
+}
+
+.post > :is(.block, pre) {
+    margin: 0.5rem 0 1.5rem;
+}
+
+.post > .stack {
+    margin: 0.5rem 0 1.75rem;
+}
+
+.post > .flow {
+    margin: 1.5rem 0 2.25rem;
+}
+
+/* Never two lines. */
+.whole {
+    white-space: nowrap;
+}
+
+.back {
+    margin-top: 2.5rem;
+}
+
+.wire {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 2;
+    stroke-dasharray: 4 4;
+}
+
+.call text {
+    fill: var(--text);
+    font: 14px var(--mono);
+    text-anchor: middle;
+}
+
+.call .start {
+    text-anchor: start;
+}
+
+.call .end {
+    text-anchor: end;
+}
+
+.narrow .call text {
+    font-size: 11.5px;
+}
+
+.object.bytes,
+.key.bytes::before {
+    fill: var(--text);
+    background: var(--text);
+}
+
 /* The end */
 
 footer {

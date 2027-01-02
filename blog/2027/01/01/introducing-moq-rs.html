@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Introducing moq-rs/moq: Media over QUIC in Sans-I/O and Async Rust</title>
+        <meta
+            name="description"
+            content="Four Rust crates for Media over QUIC Transport: a protocol core that does no I/O, a relay built the same way, and an async library on top. How they fit together, and why."
+        />
+        <link rel="canonical" href="https://moq.rs/blog/2027/01/01/introducing-moq-rs.html" />
+        <link rel="icon" href="../../../../res/moq-rs.ico" />
+        <meta name="color-scheme" content="light dark" />
+        <meta property="og:type" content="article" />
+        <meta property="og:url" content="https://moq.rs/blog/2027/01/01/introducing-moq-rs.html" />
+        <meta property="og:title" content="Introducing moq-rs/moq: Media over QUIC in Sans-I/O and Async Rust" />
+        <meta
+            property="og:description"
+            content="Four Rust crates for Media over QUIC Transport: a protocol core that does no I/O, a relay built the same way, and an async library on top. How they fit together, and why."
+        />
+        <meta property="og:image" content="https://moq.rs/res/og.png" />
+        <meta property="article:published_time" content="2027-01-01" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="stylesheet" href="../../../../res/site.css" />
+        <script src="../../../../res/site.js" defer></script>
+    </head>
+
+    <body>
+        <a class="skip" href="#main">Skip to the content</a>
+
+        <header class="top">
+            <div class="wrap">
+                <a class="brand" href="../../../../index.html">
+                    <img src="../../../../res/moq-rs-mark.png" width="37" height="28" alt="" />
+                    <span>moq.rs</span>
+                </a>
+                <nav aria-label="Main">
+                    <a href="../../../../index.html#crates">Crates</a>
+                    <a href="../../../../index.html#start">Quick start</a>
+                    <a href="../../../../index.html#public-relay">Relay</a>
+                    <a href="../../../../index.html#works">Status</a>
+                    <a href="../../../../blog/index.html" aria-current="true">Blog</a>
+                    <a href="https://github.com/moq-rs/moq">GitHub</a>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main">
+            <article class="post wrap">
+                <header>
+                    <p class="date"><time datetime="2027-01-01">January 1, 2027</time></p>
+                    <h1>Introducing <span class="whole">moq-rs/moq:</span> Media over QUIC in <span class="whole">Sans-I/O</span> and Async Rust</h1>
+                    <p class="lead">
+                        <a href="https://github.com/moq-rs/moq">moq-rs/moq</a> is a Rust implementation of Media over
+                        QUIC Transport. Its four crates are now on crates.io at version 0.2.0: a protocol core that
+                        does no I/O, a relay built the same way, an async library for applications, and a set of
+                        programs to run. This post is about how they fit together, and why we split them like that.
+                    </p>
+                </header>
+
+                <h2>What the protocol does</h2>
+                <p>
+                    <a href="https://datatracker.ietf.org/doc/draft-ietf-moq-transport/">Media over QUIC Transport</a>,
+                    or MOQT, is being written at the IETF. It publishes and subscribes to live media, or to anything
+                    else that comes as a sequence of objects. A publisher offers <em>tracks</em>, each with a name. A
+                    track is cut into <em>groups</em>, where a new subscriber can begin, and a group has
+                    <em>objects</em>, for example the frames of a video. Parts of a group travel on QUIC streams of
+                    their own, so a lost packet of one does not hold up the others. Relays can sit in the middle. They
+                    take a track once and pass it on to everybody who wants it, without knowing what is in it.
+                </p>
+                <p>
+                    All of that sounds like networking code. Most of it isn’t. Which request is open, what an answer may
+                    contain, which object is too late to send, who gets the next bytes: these are decisions, and a
+                    decision needs no socket. That thought is the whole design.
+                </p>
+
+                <h2>Four crates</h2>
+                <div class="stack">
+                    <article class="apps">
+                        <h3>moqx</h3>
+                        <p class="for">MoQ X Apps: programs to run</p>
+                        <p>
+                            A relay server, a date server, a text client, a chat and an interop client. They are also
+                            the examples of how to use the other three.
+                        </p>
+                        <p class="links">
+                            <a href="https://crates.io/crates/moqx">crates.io</a>
+                            <a href="https://docs.rs/moqx">Documentation</a>
+                        </p>
+                    </article>
+                    <article>
+                        <h3>moqt</h3>
+                        <p class="for">Transport: the async layer</p>
+                        <p>
+                            Sessions that you can <code>await</code>, for clients and servers, over QUIC and
+                            WebTransport. Most applications need only this one.
+                        </p>
+                        <p class="links">
+                            <a href="https://crates.io/crates/moqt">crates.io</a>
+                            <a href="https://docs.rs/moqt">Documentation</a>
+                        </p>
+                    </article>
+                    <article>
+                        <h3>moqr</h3>
+                        <p class="for">Relay: routing and cache, Sans-I/O</p>
+                        <p>
+                            Finds publishers, copies each track to its subscribers, and keeps the recent past of it in a
+                            cache.
+                        </p>
+                        <p class="links">
+                            <a href="https://crates.io/crates/moqr">crates.io</a>
+                            <a href="https://docs.rs/moqr">Documentation</a>
+                        </p>
+                    </article>
+                    <article class="base">
+                        <h3>moqp</h3>
+                        <p class="for">Protocol: the core, Sans-I/O</p>
+                        <p>
+                            The types, the codec and the state machine of a session, for drafts 18 and 22. Both
+                            libraries above are built on it.
+                        </p>
+                        <p class="links">
+                            <a href="https://crates.io/crates/moqp">crates.io</a>
+                            <a href="https://docs.rs/moqp">Documentation</a>
+                        </p>
+                    </article>
+                </div>
+                <p>
+                    <code>moqt</code> and <code>moqr</code> don’t depend on each other. A client never compiles a relay,
+                    and the relay doesn’t care which QUIC library you have. They meet in the program, and
+                    <code>moqx</code> has one where they do.
+                </p>
+
+                <h2>The core does no I/O</h2>
+                <p>
+                    <a href="https://sans-io.readthedocs.io/">Sans-I/O</a> means that a protocol is written as a plain
+                    value with methods. <code>moqp</code> opens no socket, spawns no task and never asks what time it
+                    is. Its central type, <code>MoQSession</code>, is one session with one peer. You call it, it
+                    changes its state, and you ask what follows from that.
+                </p>
+
+                <figure class="flow">
+                    <svg class="wide" viewBox="0 0 1000 330" role="img" aria-labelledby="core-title">
+                        <title id="core-title">
+                            The transport gives bytes to the core with handle_read and gets bytes with poll_write. The
+                            application gets objects with poll_read and gives them with handle_write. It gets requests
+                            with poll_event and gives them with handle_event. The clock calls handle_timeout, and asks
+                            with poll_timeout when to come back.
+                        </title>
+                        <path class="line" data-track="bytes" d="M170 105 H400" />
+                        <path class="line" data-track="bytes" d="M400 155 H170" />
+                        <path class="line" data-track="video" d="M600 65 H830" />
+                        <path class="line" data-track="video" d="M830 105 H600" />
+                        <path class="line" data-track="audio" d="M600 155 H830" />
+                        <path class="line" data-track="audio" d="M830 195 H600" />
+                        <path class="wire" d="M480 270 V215" />
+                        <path class="wire" d="M520 215 V270" />
+                        <g class="node">
+                            <rect x="0" y="85" width="170" height="90" rx="45" />
+                            <text x="85" y="136">Transport</text>
+                            <rect x="830" y="40" width="170" height="180" rx="45" />
+                            <text x="915" y="136">Application</text>
+                            <rect x="425" y="270" width="150" height="52" rx="26" />
+                            <text x="500" y="302">Clock</text>
+                        </g>
+                        <g class="node relay">
+                            <rect x="400" y="35" width="200" height="180" rx="45" />
+                            <text x="500" y="131">MoQSession</text>
+                        </g>
+                        <g class="call">
+                            <text x="285" y="92">handle_read</text>
+                            <text x="285" y="179">poll_write</text>
+                            <text x="715" y="52">poll_read</text>
+                            <text x="715" y="92">handle_write</text>
+                            <text x="715" y="142">poll_event</text>
+                            <text x="715" y="219">handle_event</text>
+                            <text class="end" x="468" y="247">handle_timeout</text>
+                            <text class="start" x="532" y="247">poll_timeout</text>
+                        </g>
+                    </svg>
+                    <svg class="narrow" viewBox="0 0 340 440" aria-hidden="true">
+                        <path class="line" data-track="bytes" d="M40 52 V180" />
+                        <path class="line" data-track="bytes" d="M66 180 V52" />
+                        <path class="wire" d="M290 52 V180" />
+                        <path class="wire" d="M314 180 V52" />
+                        <path class="line" data-track="video" d="M40 250 V380" />
+                        <path class="line" data-track="video" d="M66 380 V250" />
+                        <path class="line" data-track="audio" d="M200 250 V380" />
+                        <path class="line" data-track="audio" d="M226 380 V250" />
+                        <g class="node small">
+                            <rect x="0" y="4" width="150" height="48" rx="24" />
+                            <text x="75" y="33">Transport</text>
+                            <rect x="230" y="4" width="110" height="48" rx="24" />
+                            <text x="285" y="33">Clock</text>
+                            <rect x="0" y="380" width="340" height="52" rx="26" />
+                            <text x="170" y="411">Application</text>
+                        </g>
+                        <g class="node relay">
+                            <rect x="0" y="180" width="340" height="70" rx="35" />
+                            <text x="170" y="221">MoQSession</text>
+                        </g>
+                        <g class="call">
+                            <text class="start" x="78" y="108">handle_read</text>
+                            <text class="start" x="78" y="128">poll_write</text>
+                            <text class="end" x="280" y="84">handle_timeout</text>
+                            <text class="end" x="280" y="156">poll_timeout</text>
+                            <text class="start" x="78" y="308">poll_read</text>
+                            <text class="start" x="78" y="328">handle_write</text>
+                            <text class="start" x="238" y="308">poll_event</text>
+                            <text class="start" x="238" y="328">handle_event</text>
+                        </g>
+                    </svg>
+                    <figcaption>
+                        <span class="key bytes">bytes and streams</span>
+                        <span class="key video">objects</span>
+                        <span class="key audio">requests and answers</span>
+                        <span>Everything that goes in begins with <code>handle</code>, and everything that comes out with <code>poll</code>.</span>
+                    </figcaption>
+                </figure>
+
+                <p>
+                    There is one pair of methods for each neighbor. Bytes from the network go in through
+                    <code>handle_read</code>, and what the session wants to send comes out of <code>poll_write</code>.
+                    Objects and requests have pairs of their own, so a flood of video never stands in front of an answer.
+                    The methods belong to the trait <code>Protocol</code> of the crate
+                    <a href="https://crates.io/crates/sansio"><code>sansio</code></a>, which the Sans-I/O stack of
+                    <a href="https://webrtc.rs">WebRTC.rs</a> uses as well.
+                </p>
+
+                <h3>Time is an argument</h3>
+                <p>
+                    Live media is full of deadlines, and deadlines are miserable to test with a real clock. Here is a
+                    test of the relay, which follows the same pattern. A subscriber asks for a track that nobody
+                    publishes yet, and is willing to wait ten seconds for it:
+                </p>
+                <pre><code class="rust">let start = Instant::now();
+let mut relay = MoQRelay::new(start, RelaySettings::default());
+let session = relay.add_session();
+
+// A subscriber wants a track that nobody publishes yet.
+let track = FullTrackName::new(TrackNamespace::new(["live"]), "camera");
+let mut request = SubscribeRequest::new(track);
+request.params.rendezvous_timeout = Some(Duration::from_secs(10));
+let event = Event::Control {
+    request_id: RequestId::Peer(0),
+    message: ControlMessage::Subscribe(request),
+};
+relay.handle_event(Timed::new(start, SessionMessage::new(session, event)))?;
+assert!(relay.poll_event().is_none());
+
+// Ten seconds later. The test does not wait for them.
+let deadline = start + Duration::from_secs(10);
+assert_eq!(relay.poll_timeout(), Some(deadline));
+relay.handle_timeout(deadline)?;
+let answer = relay.poll_event().expect("an answer");
+assert!(matches!(
+    answer.message.message,
+    Command::Control { message: ControlMessage::RequestError(_), .. }
+));</code></pre>
+                <p>
+                    There is no network, no mock and no sleep. The ten seconds are an addition. Since nothing else
+                    touches the state, the same calls always give the same result, so a failure that shows up once can
+                    be played again as often as you need. The two Sans-I/O crates have about 1,600 tests, none of
+                    which needs a network, and a debug build runs them in some twenty seconds on our development machine.
+                </p>
+
+                <h3>What else follows from it</h3>
+                <ul>
+                    <li>
+                        <strong>You can bring your own world.</strong> Another runtime, another QUIC library, a
+                        simulation: the core needs no change for any of them.
+                    </li>
+                    <li>
+                        <strong>Limits have a place.</strong> Everything that waits, waits inside the state machine. So
+                        every buffer can have a limit, and a peer that sends too much has to wait.
+                    </li>
+                    <li>
+                        <strong>A hostile peer is just input.</strong> Random and broken bytes go through the same
+                        methods as good ones. They must end in an answer or a closed session, and never in a panic.
+                    </li>
+                </ul>
+
+                <h2>The async layer on top</h2>
+                <p>
+                    Nobody wants to write that loop for an application. <code>moqt</code> is the loop, and it gives you
+                    this instead:
+                </p>
+                <pre><code class="rust">use moqt::proto::{FullTrackName, ReceivedItem, SubscribeRequest, TrackNamespace};
+use moqt::{Error, MoQTSession};
+
+async fn watch(session: &amp;MoQTSession) -> Result&lt;(), Error> {
+    let track = FullTrackName::new(TrackNamespace::new(["moq-date"]), "date");
+    let mut subscription = session.subscribe(SubscribeRequest::new(track)).await?;
+    while let Some(item) = subscription.next_object().await? {
+        if let ReceivedItem::Object(object) = item {
+            println!("{}", String::from_utf8_lossy(&amp;object.payload));
+        }
+    }
+    Ok(())
+}</code></pre>
+                <p>
+                    Behind each session is one task, the driver. It reads from the connection and hands everything to
+                    the core. It carries out what the core wants to send. It sets one timer to the time that
+                    <code>poll_timeout</code> names. Then it wakes whoever was waiting. It makes no decisions about
+                    the protocol, which is why it fits in one short file.
+                </p>
+                <p>Three ideas shaped the API above it:</p>
+                <ul>
+                    <li>
+                        <strong>One type for both ends.</strong> In MOQT, a client can publish and a server can
+                        subscribe, so there is no client session and no server session. There is
+                        <code>MoQTSession</code>, which either connects or accepts.
+                    </li>
+                    <li>
+                        <strong>Any future can be dropped.</strong> You can put all of them into a
+                        <code>select!</code>. Nothing that has arrived is lost, and a write that was dropped before it
+                        was ready has written nothing.
+                    </li>
+                    <li>
+                        <strong>Waiting is the back-pressure.</strong> A write waits until there is room. A track that
+                        you don’t read slows down its publisher, and not the track next to it.
+                    </li>
+                </ul>
+
+                <h3>Runtimes and transports are traits</h3>
+                <p>
+                    <code>moqt</code> comes with <code>tokio</code> and <code>smol</code>, and with QUIC on
+                    <code>quinn</code> and on Cloudflare’s <code>quiche</code>. Each is a Cargo feature, and every
+                    runtime works with every transport. For something else, implement <code>Runtime</code>, which is the
+                    trait of <code>quinn</code>, or <code>Transport</code>, which is ours.
+                </p>
+                <p>
+                    WebTransport shows that the pattern pays off more than once. Its HTTP/3 layer is also written without
+                    I/O, as a part of <code>moqt</code>. We wrote it once, and it runs on both QUIC libraries. A server
+                    can take WebTransport and native QUIC on the same port.
+                </p>
+
+                <h2>A relay is a decision, too</h2>
+                <p>
+                    <code>moqr</code> is Sans-I/O for the same reasons, one level up. It takes events and objects from
+                    many sessions, and says what each of them should do next. Publishers and subscribers can speak
+                    different drafts, because the core has already made both look the same.
+                </p>
+                <p>
+                    A relay needs something else from a session than an application does. Handles that end a request when
+                    you drop them are a comfort in an application. A relay only wants to pass messages on, and they
+                    would be in its way. So a session has a mode, and the mode is part of its type:
+                </p>
+                <pre><code class="rust">// For applications: each request has a handle.
+let session = MoQTSession::accept(runtime, connection, config).await?;
+let request = session.next_request().await?;
+
+// For relays: everything comes out in one place, as it is.
+let session = MoQTSession::&lt;Relay>::accept(runtime, connection, config).await?;
+let output = session.next().await?;</code></pre>
+                <p>
+                    The methods of one mode don’t exist in the other, so mixing them up is an error of the compiler, and
+                    not a bug in production. What is left for the relay program is small: one task for each session, one
+                    for the timeouts, and a lock around <code>MoQRelay</code>. You can read it in
+                    <a href="https://github.com/moq-rs/moq/blob/v0.2.0/moqx/src/relay.rs"><code>relay.rs</code></a>.
+                </p>
+
+                <h2>Two drafts, one interface</h2>
+                <p>
+                    MOQT is still changing, and the peers you meet are not all at the same draft. We support 18 and 22.
+                    Both sides agree on one when they connect, and no type in the API depends on which. If a draft
+                    cannot express something, the call says so with an error. For example, range filters exist only at
+                    draft 22. They still work for a publisher at draft 18 if our relay is in between, because the relay
+                    filters for it.
+                </p>
+
+                <h2>What it costs</h2>
+                <p>
+                    A clean boundary has a price. We measured it, on one computer with macOS and over loopback, so take
+                    these as an orientation and not as a promise for your network:
+                </p>
+                <ul>
+                    <li>
+                        With one or four clients over <code>quinn</code>, MOQT moved between 88 and 102 percent of what
+                        plain <code>quinn</code> did in the same run.
+                    </li>
+                    <li>
+                        The core alone takes between 0.8 and 3.2 microseconds for an object. That is more than in 0.1.1,
+                        and on purpose: what comes out of a session is now a copy of its own, so that keeping one small
+                        object no longer keeps a large network buffer alive.
+                    </li>
+                </ul>
+                <p>
+                    All numbers, also the bad ones, are in
+                    <a href="https://github.com/moq-rs/moq/tree/v0.2.0/docs/benchmarks/v0.2.0">the benchmarks of 0.2.0</a>.
+                </p>
+
+                <h2>Tested against others</h2>
+                <p>
+                    An implementation that only talks to itself can be wrong on both sides. So every pull request runs our
+                    sessions and our relay against Google’s <a href="https://github.com/google/quiche">QUICHE</a> and
+                    Meta’s <a href="https://github.com/facebookexperimental/moxygen">moxygen</a>, on all four
+                    transports. We owe moxygen more than that. Many names in our API come from there, and we learned a
+                    lot from how it works. A
+                    <a href="https://github.com/moq-rs/moq/blob/v0.2.0/docs/conformance.md">conformance table</a> lists
+                    about 200 rules of the two drafts, each with the test that shows it or the reason why there is none.
+                </p>
+
+                <h2>What is not there yet</h2>
+                <p>
+                    The token cache, 0-RTT and session migration are missing. This is also an early version. 0.2.0 broke
+                    the API of 0.1 in several places, because we would rather fix a design now than carry it along, and
+                    that can happen again before 1.0. The
+                    <a href="https://github.com/moq-rs/moq/blob/v0.2.0/docs/releases/v0.2.0.md">release notes</a> have
+                    the old and the new form of every change.
+                </p>
+
+                <h2>Try it</h2>
+                <p>
+                    We run an open relay for tests at <code>relay.moq.rs</code>. This installs our programs, and prints
+                    the time from a track on that relay, one number each second:
+                </p>
+                <pre><code class="shell">cargo install moqx --locked
+moq_text_client --connect-url moqt://relay.moq.rs:443 --ca /etc/ssl/cert.pem</code></pre>
+                <p class="next">
+                    <code>--ca</code> is the file with the public authorities. This is the one of macOS; on Debian and
+                    Ubuntu it is <code>/etc/ssl/certs/ca-certificates.crt</code>. With
+                    <code>https://relay.moq.rs:443</code>, the same program uses WebTransport.
+                </p>
+                <p>To write your own, begin with the async library:</p>
+                <pre><code class="shell">cargo add moqt</code></pre>
+                <p class="next">
+                    The <a href="https://github.com/moq-rs/moq/tree/v0.2.0/moqt#a-client">guide of <code>moqt</code></a>
+                    has a complete client and a complete server. If something breaks, or if the design is in your way,
+                    please <a href="https://github.com/moq-rs/moq/issues">open an issue</a>. Now is the best time to
+                    change it.
+                </p>
+
+                <p class="back"><a href="../../../index.html">All posts</a></p>
+            </article>
+        </main>
+
+        <footer>
+            <div class="wrap">
+                <picture>
+                    <source srcset="../../../../res/animated_ferris_black.gif" media="(prefers-color-scheme: dark)" />
+                    <img
+                        class="ferris"
+                        src="../../../../res/animated_ferris_white.gif"
+                        width="270"
+                        height="75"
+                        loading="lazy"
+                        alt="Ferris, the crab of Rust, waves"
+                    />
+                </picture>
+                <div>
+                    <p>
+                        <a href="https://github.com/moq-rs/moq">GitHub</a>
+                        <a href="https://github.com/moq-rs/moq/issues">Issues</a>
+                        <a href="https://datatracker.ietf.org/wg/moq/about/">IETF working group</a>
+                        <!--a href="https://webrtc.rs">WebRTC in Rust</a-->
+                    </p>
+                    <!-- The @ is in site.css, so that programs that collect addresses do not find it. -->
+                    <!--p>Contact: <span class="mail">admin<span class="at"></span>moq.rs</span></p-->
+                    <span class="tag is-info is-rounded">
+                        <b>Contact:&nbsp;&nbsp;admin&nbsp;</b><img src="../../../../res/at.png" width="20" height="20" /><b>&nbsp;moq.rs</b>
+                    </span>
+                    <!--p>
+                        Licensed under
+                        <a href="https://github.com/moq-rs/moq/blob/master/LICENSE-MIT">MIT</a> or
+                        <a href="https://github.com/moq-rs/moq/blob/master/LICENSE-APACHE">Apache 2.0</a>, at your
+                        option.
+                    </p-->
+                </div>
+            </div>
+        </footer>
+
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WHDTXC7W"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+        </script>
+    </body>
+</html>
