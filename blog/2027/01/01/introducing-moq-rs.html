@@ -143,24 +143,24 @@
                 <figure class="flow">
                     <svg class="wide" viewBox="0 0 1000 330" role="img" aria-labelledby="core-title">
                         <title id="core-title">
-                            The transport gives bytes to the core with handle_read and gets bytes with poll_write. The
-                            application gets objects with poll_read and gives them with handle_write. It gets requests
-                            with poll_event and gives them with handle_event. The clock calls handle_timeout, and asks
+                            The application gets objects from the core with poll_read and gives them with handle_write.
+                            It gets requests with poll_event and gives them with handle_event. The transport gives bytes
+                            to the core with handle_read and gets bytes with poll_write. The clock calls handle_timeout, and asks
                             with poll_timeout when to come back.
                         </title>
-                        <path class="line" data-track="bytes" d="M170 105 H400" />
-                        <path class="line" data-track="bytes" d="M400 155 H170" />
-                        <path class="line" data-track="video" d="M600 65 H830" />
-                        <path class="line" data-track="video" d="M830 105 H600" />
-                        <path class="line" data-track="audio" d="M600 155 H830" />
-                        <path class="line" data-track="audio" d="M830 195 H600" />
+                        <path class="line" data-track="bytes" d="M830 105 H600" />
+                        <path class="line" data-track="bytes" d="M600 155 H830" />
+                        <path class="line" data-track="video" d="M400 65 H170" />
+                        <path class="line" data-track="video" d="M170 105 H400" />
+                        <path class="line" data-track="audio" d="M400 155 H170" />
+                        <path class="line" data-track="audio" d="M170 195 H400" />
                         <path class="wire" d="M480 270 V215" />
                         <path class="wire" d="M520 215 V270" />
                         <g class="node">
-                            <rect x="0" y="85" width="170" height="90" rx="45" />
-                            <text x="85" y="136">Transport</text>
-                            <rect x="830" y="40" width="170" height="180" rx="45" />
-                            <text x="915" y="136">Application</text>
+                            <rect x="0" y="40" width="170" height="180" rx="45" />
+                            <text x="85" y="136">Application</text>
+                            <rect x="830" y="85" width="170" height="90" rx="45" />
+                            <text x="915" y="136">Transport</text>
                             <rect x="425" y="270" width="150" height="52" rx="26" />
                             <text x="500" y="302">Clock</text>
                         </g>
@@ -169,52 +169,52 @@
                             <text x="500" y="131">MoQSession</text>
                         </g>
                         <g class="call">
-                            <text x="285" y="92">handle_read</text>
-                            <text x="285" y="179">poll_write</text>
-                            <text x="715" y="52">poll_read</text>
-                            <text x="715" y="92">handle_write</text>
-                            <text x="715" y="142">poll_event</text>
-                            <text x="715" y="219">handle_event</text>
+                            <text x="715" y="92">handle_read</text>
+                            <text x="715" y="179">poll_write</text>
+                            <text x="285" y="52">poll_read</text>
+                            <text x="285" y="92">handle_write</text>
+                            <text x="285" y="142">poll_event</text>
+                            <text x="285" y="219">handle_event</text>
                             <text class="end" x="468" y="247">handle_timeout</text>
                             <text class="start" x="532" y="247">poll_timeout</text>
                         </g>
                     </svg>
-                    <svg class="narrow" viewBox="0 0 340 440" aria-hidden="true">
-                        <path class="line" data-track="bytes" d="M40 52 V180" />
-                        <path class="line" data-track="bytes" d="M66 180 V52" />
-                        <path class="wire" d="M290 52 V180" />
-                        <path class="wire" d="M314 180 V52" />
-                        <path class="line" data-track="video" d="M40 250 V380" />
-                        <path class="line" data-track="video" d="M66 380 V250" />
-                        <path class="line" data-track="audio" d="M200 250 V380" />
-                        <path class="line" data-track="audio" d="M226 380 V250" />
+                    <svg class="narrow" viewBox="0 0 340 432" aria-hidden="true">
+                        <path class="line" data-track="bytes" d="M40 380 V250" />
+                        <path class="line" data-track="bytes" d="M66 250 V380" />
+                        <path class="wire" d="M290 380 V250" />
+                        <path class="wire" d="M314 250 V380" />
+                        <path class="line" data-track="video" d="M40 180 V56" />
+                        <path class="line" data-track="video" d="M66 56 V180" />
+                        <path class="line" data-track="audio" d="M200 180 V56" />
+                        <path class="line" data-track="audio" d="M226 56 V180" />
                         <g class="node small">
-                            <rect x="0" y="4" width="150" height="48" rx="24" />
-                            <text x="75" y="33">Transport</text>
-                            <rect x="230" y="4" width="110" height="48" rx="24" />
-                            <text x="285" y="33">Clock</text>
-                            <rect x="0" y="380" width="340" height="52" rx="26" />
-                            <text x="170" y="411">Application</text>
+                            <rect x="0" y="4" width="340" height="52" rx="26" />
+                            <text x="170" y="35">Application</text>
+                            <rect x="0" y="380" width="150" height="48" rx="24" />
+                            <text x="75" y="409">Transport</text>
+                            <rect x="230" y="380" width="110" height="48" rx="24" />
+                            <text x="285" y="409">Clock</text>
                         </g>
                         <g class="node relay">
                             <rect x="0" y="180" width="340" height="70" rx="35" />
                             <text x="170" y="221">MoQSession</text>
                         </g>
                         <g class="call">
-                            <text class="start" x="78" y="108">handle_read</text>
-                            <text class="start" x="78" y="128">poll_write</text>
-                            <text class="end" x="280" y="84">handle_timeout</text>
-                            <text class="end" x="280" y="156">poll_timeout</text>
-                            <text class="start" x="78" y="308">poll_read</text>
-                            <text class="start" x="78" y="328">handle_write</text>
-                            <text class="start" x="238" y="308">poll_event</text>
-                            <text class="start" x="238" y="328">handle_event</text>
+                            <text class="start" x="78" y="308">handle_read</text>
+                            <text class="start" x="78" y="328">poll_write</text>
+                            <text class="end" x="280" y="282">handle_timeout</text>
+                            <text class="end" x="280" y="354">poll_timeout</text>
+                            <text class="start" x="78" y="112">poll_read</text>
+                            <text class="start" x="78" y="132">handle_write</text>
+                            <text class="start" x="238" y="112">poll_event</text>
+                            <text class="start" x="238" y="132">handle_event</text>
                         </g>
                     </svg>
                     <figcaption>
-                        <span class="key bytes">bytes and streams</span>
                         <span class="key video">objects</span>
                         <span class="key audio">requests and answers</span>
+                        <span class="key bytes">bytes and streams</span>
                         <span>Everything that goes in begins with <code>handle</code>, and everything that comes out with <code>poll</code>.</span>
                     </figcaption>
                 </figure>
