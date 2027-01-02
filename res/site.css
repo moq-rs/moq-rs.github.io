@@ -738,6 +738,15 @@ td:nth-child(n + 2):not(:has(code)) {
     fill: var(--button-ink);
 }
 
+/* A subscriber that has not come yet, or a request that is over. */
+[data-from] {
+    transition: opacity 0.4s;
+}
+
+.away {
+    opacity: 0.12;
+}
+
 .object.bytes,
 .key.bytes::before {
     fill: var(--text);

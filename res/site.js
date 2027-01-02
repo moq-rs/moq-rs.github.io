@@ -43,6 +43,23 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
             }
         }, 2000);
     }
+
+    // In the picture of the relay, the subscribers come one after the other.
+    for (const figure of document.querySelectorAll(".joins")) {
+        let step = 0;
+        const next = () => {
+            step = (step % 3) + 1;
+            for (const part of figure.querySelectorAll("[data-from]")) {
+                const { from, to = 3 } = part.dataset;
+                part.classList.toggle("away", step < from || step > to);
+            }
+            for (const chip of figure.querySelectorAll("[data-step]")) {
+                chip.classList.toggle("on", Number(chip.dataset.step) === step);
+            }
+        };
+        next();
+        setInterval(next, 3000);
+    }
 }
 
 // Colors for code. Enough for the examples on our pages, and not for all of Rust.
