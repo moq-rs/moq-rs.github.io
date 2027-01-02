@@ -710,6 +710,34 @@ td:nth-child(n + 2):not(:has(code)) {
     font-size: 11.5px;
 }
 
+/* What can be exchanged. The one in use is `on`. */
+.chip rect {
+    fill: var(--page);
+    stroke: var(--line);
+    stroke-width: 1.5;
+    transition: fill 0.4s;
+}
+
+.chip text {
+    fill: var(--text);
+    font: 600 14px var(--body);
+    text-anchor: middle;
+    transition: fill 0.4s;
+}
+
+.narrow .chip text {
+    font-size: 12.5px;
+}
+
+.chip.on rect {
+    fill: var(--button);
+    stroke: var(--button);
+}
+
+.chip.on text {
+    fill: var(--button-ink);
+}
+
 .object.bytes,
 .key.bytes::before {
     fill: var(--text);

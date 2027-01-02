@@ -1,4 +1,4 @@
-// The page works without this file. Then nothing moves, all tabs are open, and code has one color.
+// The pages work without this file. Then nothing moves, all tabs are open, and code has one color.
 "use strict";
 
 // Objects travel along each line of the picture. The first one of a group is larger: in a video,
@@ -26,6 +26,22 @@ for (const line of document.querySelectorAll(".line")) {
         object.style.setProperty("--at", (i + 0.5) / count);
         object.style.setProperty("--time", `${length / SPEED}s`);
         line.after(object);
+    }
+}
+
+// In the picture of the async layer, one part after the other is exchanged, and the rest stays.
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (const figure of document.querySelectorAll(".plugs")) {
+        const slots = ["transport", "runtime"];
+        let turn = 0;
+        setInterval(() => {
+            const slot = slots[turn++ % slots.length];
+            for (const group of figure.querySelectorAll(`[data-slot="${slot}"]`)) {
+                const current = group.querySelector(".on");
+                current.classList.remove("on");
+                (current.nextElementSibling ?? group.firstElementChild).classList.add("on");
+            }
+        }, 2000);
     }
 }
 
